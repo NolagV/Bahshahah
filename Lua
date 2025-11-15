@@ -1,0 +1,148 @@
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "PlayerCrashGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 160)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -80)
+mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = mainFrame
+
+-- Header (Title Bar)
+local header = Instance.new("Frame")
+header.Size = UDim2.new(1, 0, 0, 40)
+header.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+header.BorderSizePixel = 0
+header.Parent = mainFrame
+
+local headerCorner = Instance.new("UICorner")
+headerCorner.CornerRadius = UDim.new(0, 10)
+headerCorner.Parent = header
+
+-- Title Text
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 1, 0)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "⚡ PLAYER CRASH"
+title.Font = Enum.Font.GothamBold
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextSize = 20
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = header
+
+-- Minimize Button (-)
+local minimizeButton = Instance.new("TextButton")
+minimizeButton.Size = UDim2.new(0, 40, 1, 0)
+minimizeButton.Position = UDim2.new(1, -40, 0, 0)
+minimizeButton.BackgroundTransparency = 1
+minimizeButton.Text = "-"
+minimizeButton.Font = Enum.Font.GothamBold
+minimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+minimizeButton.TextSize = 28
+minimizeButton.Parent = header
+
+-- Container for content
+local content = Instance.new("Frame")
+content.Size = UDim2.new(1, 0, 1, -40)
+content.Position = UDim2.new(0, 0, 0, 40)
+content.BackgroundTransparency = 1
+content.Parent = mainFrame
+
+-- Status Frame
+local statusFrame = Instance.new("Frame")
+statusFrame.Size = UDim2.new(1, -20, 0, 40)
+statusFrame.Position = UDim2.new(0, 10, 0, 10)
+statusFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+statusFrame.BorderColor3 = Color3.fromRGB(255, 0, 0)
+statusFrame.BorderSizePixel = 2
+statusFrame.Parent = content
+
+local statusCorner = Instance.new("UICorner")
+statusCorner.CornerRadius = UDim.new(0, 6)
+statusCorner.Parent = statusFrame
+
+-- Status Indicator
+local statusIndicator = Instance.new("Frame")
+statusIndicator.Size = UDim2.new(0, 12, 0, 12)
+statusIndicator.Position = UDim2.new(0, 10, 0.5, -6)
+statusIndicator.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+statusIndicator.Parent = statusFrame
+
+local indicatorCorner = Instance.new("UICorner")
+indicatorCorner.CornerRadius = UDim.new(1, 0)
+indicatorCorner.Parent = statusIndicator
+
+-- Status Label
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(1, -30, 1, 0)
+statusLabel.Position = UDim2.new(0, 30, 0, 0)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Status: DEACTIVATE"
+statusLabel.Font = Enum.Font.GothamSemibold
+statusLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+statusLabel.TextSize = 18
+statusLabel.TextXAlignment = Enum.TextXAlignment.Left
+statusLabel.Parent = statusFrame
+
+-- Toggle Button (Starts Green)
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(1, -20, 0, 50)
+button.Position = UDim2.new(0, 10, 0, 60)
+button.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+button.Text = "ATIVATE CRASH"
+button.Font = Enum.Font.GothamBold
+button.TextColor3 = Color3.fromRGB(255, 255, 255)
+button.TextSize = 20
+button.Parent = content
+
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 6)
+buttonCorner.Parent = button
+
+-- Functionality
+local isActive = false
+local isMinimized = false
+
+button.MouseButton1Click:Connect(function()
+	isActive = not isActive
+	
+	if isActive then
+		statusIndicator.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+		statusFrame.BorderColor3 = Color3.fromRGB(0, 255, 0)
+		statusLabel.Text = "Status: ACTIVATE"
+		button.Text = "DEACTIVATE CRASH"
+		button.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+	else
+		statusIndicator.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+		statusFrame.BorderColor3 = Color3.fromRGB(255, 0, 0)
+		statusLabel.Text = "Status: Not Active"
+		button.Text = "ACTIVE CRASH"
+		button.BackgroundColor3 = Color3.fromRGB(0, 170, 0)
+	end
+end)
+
+-- Minimize/Expand functionality
+minimizeButton.MouseButton1Click:Connect(function()
+	isMinimized = not isMinimized
+	
+	if isMinimized then
+		content.Visible = false
+		mainFrame.Size = UDim2.new(0, 300, 0, 40)
+		minimizeButton.Text = "+"
+	else
+		content.Visible = true
+		mainFrame.Size = UDim2.new(0, 300, 0, 160)
+		minimizeButton.Text = "-"
+	end
+end)
